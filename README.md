@@ -17,6 +17,10 @@ resources/        démon Python (boseSoundbard) et installation des dépendances
 docs/             documentation
 ```
 
+## Licence
+
+Ce plugin est distribué sous licence [GNU GPL v3 ou ultérieure](LICENSE). Il s'appuie sur [pybose](https://github.com/cavefire/pybose), lui aussi sous GPL-3.0.
+
 ## Installation manuelle (sans le Market)
 
 Copiez le dépôt dans `/var/www/html/plugins/boseSoundbar` (le dossier doit porter l'ID du plugin), puis activez-le depuis *Plugins → Gestion des plugins*.
