@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20 (4)
+
+- Nouveau widget télécommande pour le dashboard (désactivable sur la page de l'équipement).
+
 ## 2026-12-20 (3)
 
 - Sécurité : les jetons du compte Bose sont désormais stockés chiffrés dans la configuration de Jeedom (et non plus dans un fichier du dossier du plugin). L'ancien fichier est supprimé à la mise à jour.

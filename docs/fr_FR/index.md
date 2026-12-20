@@ -48,6 +48,18 @@ Options de la configuration du plugin :
 - **Port interne du démon** (55121 par défaut) : à changer seulement en cas de conflit avec un autre plugin.
 - **Rafraîchissement complet** (300 s par défaut) : les changements arrivent en temps réel ; ce délai sert de filet de sécurité.
 
+## Widget télécommande
+
+Par défaut, l'équipement s'affiche sur le dashboard sous forme de télécommande :
+
+- bouton marche/arrêt (vert allumé, rouge éteint), source en cours avec un voyant de connexion, bouton *Source TV* ;
+- pochette, titre, artiste et album du morceau en cours ;
+- précédent, lecture/pause, suivant ;
+- sourdine, volume -/+, curseur de volume ;
+- listes de choix de la source et du mode audio.
+
+Tout se met à jour en temps réel. Le widget s'adapte aux thèmes clair et sombre de Jeedom. Pour revenir au widget standard de Jeedom (une tuile par commande), décochez **Widget télécommande** sur la page de l'équipement.
+
 ## Commandes
 
 | Infos | Actions |

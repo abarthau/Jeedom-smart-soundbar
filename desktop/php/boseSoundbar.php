@@ -121,6 +121,14 @@ $eqLogics = eqLogic::byType($plugin->getId());
                   <input type="text" class="eqLogicAttr form-control" data-l1key="configuration" data-l2key="host" placeholder="192.168.1.21">
                 </div>
               </div>
+              <div class="form-group">
+                <label class="col-sm-4 control-label">{{Widget télécommande}}
+                  <sup><i class="fas fa-question-circle tooltips" title="{{Affiche l'équipement sous forme de télécommande sur le dashboard. Décochez pour revenir au widget standard de Jeedom (une tuile par commande).}}"></i></sup>
+                </label>
+                <div class="col-sm-6">
+                  <label class="checkbox-inline"><input type="checkbox" class="eqLogicAttr" data-l1key="configuration" data-l2key="remoteWidget" checked>{{Activer}}</label>
+                </div>
+              </div>
             </div>
 
             <div class="col-lg-6">

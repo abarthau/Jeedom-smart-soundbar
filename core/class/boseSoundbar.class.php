@@ -242,6 +242,7 @@ class boseSoundbar extends eqLogic {
                     if ($cmd->getConfiguration('listValue') != $listValue) {
                         $cmd->setConfiguration('listValue', $listValue);
                         $cmd->save();
+                        $eqLogic->refreshWidget(); // the remote widget lists these values
                     }
                 }
                 break;
@@ -272,6 +273,56 @@ class boseSoundbar extends eqLogic {
             throw new Exception(__('Adresse IP ou nom d\'hôte invalide', __FILE__));
         }
         $this->setConfiguration('host', $host);
+        if ($this->getConfiguration('remoteWidget', '') === '') {
+            $this->setConfiguration('remoteWidget', 1);
+        }
+        if ($this->getConfiguration('remoteWidget') == 1 && $this->getDisplay('width', '') == '') {
+            $this->setDisplay('width', '292px');
+            $this->setDisplay('height', '300px');
+        }
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Remote control widget                                              */
+    /* ------------------------------------------------------------------ */
+
+    /** <option> list from a select command's listValue ("value|label;value|label") */
+    private function selectOptions($logicalId) {
+        $cmd = $this->getCmd('action', $logicalId);
+        if (!is_object($cmd) || trim($cmd->getConfiguration('listValue')) == '') {
+            return '';
+        }
+        $html = '';
+        foreach (explode(';', $cmd->getConfiguration('listValue')) as $entry) {
+            $parts = explode('|', $entry, 2);
+            $value = $parts[0];
+            $label = isset($parts[1]) ? $parts[1] : $parts[0];
+            $html .= '<option value="' . htmlspecialchars($value, ENT_QUOTES) . '">' . htmlspecialchars($label, ENT_QUOTES) . '</option>';
+        }
+        return $html;
+    }
+
+    public function toHtml($_version = 'dashboard') {
+        if ($this->getConfiguration('remoteWidget', 1) != 1) {
+            return parent::toHtml($_version);
+        }
+        $replace = $this->preToHtml($_version);
+        if (!is_array($replace)) {
+            return $replace;
+        }
+        $version = jeedom::versionAlias($_version);
+        foreach ($this->getCmd() as $cmd) {
+            $logicalId = $cmd->getLogicalId();
+            $replace['#' . $logicalId . '_id#'] = $cmd->getId();
+            if ($cmd->getType() == 'info') {
+                // Metadata comes from the soundbar (track titles…): always escape it
+                $replace['#' . $logicalId . '#'] = htmlspecialchars((string) $cmd->execCmd(), ENT_QUOTES);
+            }
+        }
+        $replace['#source_options#'] = $this->selectOptions('source_set');
+        $replace['#mode_options#'] = $this->selectOptions('audio_mode_set');
+        $replace['#remote_version#'] = 'bose-' . $version;
+        return $this->postToHtml($_version, template_replace($replace, getTemplate('core', 'dashboard', 'boseSoundbar', __CLASS__)));
     }
 
     public function postSave() {

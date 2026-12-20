@@ -1,0 +1,200 @@
+<div class="eqLogic eqLogic-widget allowResize boseRemote #remote_version# #class#" data-eqType="#eqType#" data-eqLogic_id="#id#" data-eqLogic_uid="#uid#" data-version="#version#" data-translate-category="#translate_category#" data-category="#category#" data-tags="#tags#" style="width: #width#; height: #height#; #style#">
+  <center class="widget-name">
+    <span class="warning" title="#alert_name#"><i class="#alert_icon#"></i></span>
+    <span class="cmd refresh pull-right cursor" data-cmd_id="#refresh_id#"><i class="fas fa-sync"></i></span>
+    <span class="reportModeVisible">#name_display# <span class="object_name">#object_name#</span></span>
+    <a href="#eqLink#" class="reportModeHidden">#name_display# <span class="object_name">#object_name#</span></a>
+  </center>
+
+  <div class="bose-body">
+    <div class="bose-top">
+      <button type="button" class="bose-btn bose-power" title="Marche / arrêt"><i class="fas fa-power-off"></i></button>
+      <div class="bose-status">
+        <span class="bose-dot"></span>
+        <span class="bose-source">#source#</span>
+      </div>
+      <button type="button" class="bose-btn bose-tv" title="Source TV"><i class="fas fa-tv"></i></button>
+    </div>
+
+    <div class="bose-now">
+      <div class="bose-art"><img alt="" src="#art#"><i class="fas fa-music"></i></div>
+      <div class="bose-meta">
+        <div class="bose-title" title="#title#">#title#</div>
+        <div class="bose-artist" title="#artist#">#artist#</div>
+        <div class="bose-album" title="#album#">#album#</div>
+      </div>
+    </div>
+
+    <div class="bose-transport">
+      <button type="button" class="bose-btn bose-previous" title="Précédent"><i class="fas fa-step-backward"></i></button>
+      <button type="button" class="bose-btn bose-btn-big bose-play" title="Lecture / pause"><i class="fas fa-play"></i></button>
+      <button type="button" class="bose-btn bose-next" title="Suivant"><i class="fas fa-step-forward"></i></button>
+    </div>
+
+    <div class="bose-volume">
+      <button type="button" class="bose-btn bose-mute" title="Sourdine"><i class="fas fa-volume-up"></i></button>
+      <button type="button" class="bose-btn bose-vol-down" title="Volume -"><i class="fas fa-minus"></i></button>
+      <input type="range" class="bose-range" min="0" max="100" step="1" value="#volume#" title="Volume">
+      <button type="button" class="bose-btn bose-vol-up" title="Volume +"><i class="fas fa-plus"></i></button>
+      <span class="bose-vol-value">#volume#</span>
+    </div>
+
+    <div class="bose-selects">
+      <select class="bose-select bose-source-select" title="Source">
+        <option value="">Source…</option>
+        #source_options#
+      </select>
+      <select class="bose-select bose-mode-select" title="Mode audio">
+        <option value="">Mode audio…</option>
+        #mode_options#
+      </select>
+    </div>
+  </div>
+
+  <style>
+    .boseRemote .bose-body { display: flex; flex-direction: column; gap: 10px; padding: 6px 10px 10px; }
+    .boseRemote .bose-top, .boseRemote .bose-transport, .boseRemote .bose-volume { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .boseRemote .bose-transport { justify-content: center; gap: 14px; }
+    .boseRemote .bose-btn { width: 34px; height: 34px; border-radius: 50%; border: none; padding: 0; flex: none;
+      background: rgba(128, 128, 128, .18); color: inherit; cursor: pointer; transition: background .15s, transform .1s; }
+    .boseRemote .bose-btn:hover { background: rgba(128, 128, 128, .32); }
+    .boseRemote .bose-btn:active { transform: scale(.92); }
+    .boseRemote .bose-btn-big { width: 48px; height: 48px; font-size: 1.3em; }
+    .boseRemote .bose-power { color: #fff; background: #3fae5a; }
+    .boseRemote.bose-off .bose-power { background: #c9473e; }
+    .boseRemote .bose-mute.active { color: #fff; background: #c9473e; }
+    .boseRemote .bose-status { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .boseRemote .bose-source { font-weight: bold; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .boseRemote .bose-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: #3fae5a; }
+    .boseRemote.bose-disconnected .bose-dot { background: #c9473e; }
+    .boseRemote .bose-now { display: flex; gap: 10px; align-items: center; min-height: 64px; }
+    .boseRemote .bose-art { width: 64px; height: 64px; flex: none; border-radius: 8px; overflow: hidden; position: relative;
+      background: rgba(128, 128, 128, .18); display: flex; align-items: center; justify-content: center; font-size: 1.6em; opacity: .9; }
+    .boseRemote .bose-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .boseRemote .bose-art img[src=""] { display: none; }
+    .boseRemote .bose-meta { min-width: 0; flex: 1; text-align: left; line-height: 1.35; }
+    .boseRemote .bose-meta div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .boseRemote .bose-title { font-weight: bold; }
+    .boseRemote .bose-artist, .boseRemote .bose-album { opacity: .75; font-size: .92em; }
+    .boseRemote .bose-range { flex: 1; min-width: 40px; margin: 0; cursor: pointer; }
+    .boseRemote .bose-vol-value { width: 26px; text-align: right; font-variant-numeric: tabular-nums; }
+    .boseRemote .bose-selects { display: flex; gap: 6px; }
+    .boseRemote .bose-select { flex: 1; min-width: 0; height: 28px; border-radius: 6px; padding: 0 4px;
+      border: 1px solid rgba(128, 128, 128, .35); background: rgba(128, 128, 128, .12); color: inherit; }
+    .boseRemote .bose-select option { color: #000; }
+    .boseRemote.bose-off .bose-now, .boseRemote.bose-off .bose-transport,
+    .boseRemote.bose-off .bose-volume, .boseRemote.bose-off .bose-selects { opacity: .45; }
+  </style>
+
+  <script>
+    (function () {
+      var root = document.querySelector('.boseRemote[data-eqLogic_uid="#uid#"]');
+      if (!root) {
+        return;
+      }
+      var ids = {
+        on: '#on_id#', off: '#off_id#',
+        volume_set: '#volume_set_id#', volume_up: '#volume_up_id#', volume_down: '#volume_down_id#',
+        mute_on: '#mute_on_id#', mute_off: '#mute_off_id#',
+        play: '#play_id#', pause: '#pause_id#', next: '#next_id#', previous: '#previous_id#',
+        tv: '#tv_id#', source_set: '#source_set_id#', audio_mode_set: '#audio_mode_set_id#'
+      };
+      var state = { power: '#power#', mute: '#mute#', play_status: '#play_status#', connected: '#connected#' };
+
+      function $q(sel) { return root.querySelector(sel); }
+      function valid(id) { return id && String(id).charAt(0) !== '#'; }
+      function exec(name, value) {
+        if (!valid(ids[name])) {
+          return;
+        }
+        var options = { id: ids[name] };
+        if (value !== undefined) {
+          options.value = value;
+        }
+        jeedom.cmd.execute(options);
+      }
+      function onUpdate(id, fn) {
+        if (!valid(id)) {
+          return;
+        }
+        var handler = function (o) { fn(o.display_value !== undefined ? o.display_value : o.value); };
+        if (typeof jeedom.cmd.addUpdateFunction === 'function') {
+          jeedom.cmd.addUpdateFunction(id, handler);
+        } else {
+          // Older cores keep one function per command: chain, so the same equipment
+          // shown twice (dashboard + view) updates everywhere
+          var previous = jeedom.cmd.update[id];
+          jeedom.cmd.update[id] = function (o) {
+            if (typeof previous === 'function') {
+              previous(o);
+            }
+            if (document.body.contains(root)) {
+              handler(o);
+            }
+          };
+        }
+      }
+      function setText(sel, value) {
+        var el = $q(sel);
+        el.textContent = value || '';
+        el.title = value || '';
+      }
+      function selectByLabel(select, label) {
+        select.value = '';
+        for (var i = 0; i < select.options.length; i++) {
+          if (select.options[i].value !== '' && select.options[i].text === label) {
+            select.selectedIndex = i;
+          }
+        }
+      }
+      function render() {
+        var playing = String(state.play_status).toUpperCase() === 'PLAY';
+        root.classList.toggle('bose-off', String(state.power) !== '1');
+        root.classList.toggle('bose-disconnected', String(state.connected) !== '1');
+        $q('.bose-play i').className = playing ? 'fas fa-pause' : 'fas fa-play';
+        $q('.bose-mute i').className = String(state.mute) === '1' ? 'fas fa-volume-mute' : 'fas fa-volume-up';
+        $q('.bose-mute').classList.toggle('active', String(state.mute) === '1');
+      }
+
+      // Buttons
+      $q('.bose-power').onclick = function () { exec(String(state.power) === '1' ? 'off' : 'on'); };
+      $q('.bose-tv').onclick = function () { exec('tv'); };
+      $q('.bose-play').onclick = function () { exec(String(state.play_status).toUpperCase() === 'PLAY' ? 'pause' : 'play'); };
+      $q('.bose-previous').onclick = function () { exec('previous'); };
+      $q('.bose-next').onclick = function () { exec('next'); };
+      $q('.bose-mute').onclick = function () { exec(String(state.mute) === '1' ? 'mute_off' : 'mute_on'); };
+      $q('.bose-vol-down').onclick = function () { exec('volume_down'); };
+      $q('.bose-vol-up').onclick = function () { exec('volume_up'); };
+      var range = $q('.bose-range');
+      range.oninput = function () { $q('.bose-vol-value').textContent = range.value; };
+      range.onchange = function () { exec('volume_set', { slider: range.value }); };
+      $q('.bose-source-select').onchange = function () {
+        if (this.value !== '') {
+          exec('source_set', { select: this.value });
+        }
+      };
+      $q('.bose-mode-select').onchange = function () {
+        if (this.value !== '') {
+          exec('audio_mode_set', { select: this.value });
+        }
+      };
+
+      // Live updates
+      onUpdate('#power_id#', function (v) { state.power = String(v); render(); });
+      onUpdate('#connected_id#', function (v) { state.connected = String(v); render(); });
+      onUpdate('#mute_id#', function (v) { state.mute = String(v); render(); });
+      onUpdate('#play_status_id#', function (v) { state.play_status = String(v); render(); });
+      onUpdate('#volume_id#', function (v) { range.value = v; $q('.bose-vol-value').textContent = v; });
+      onUpdate('#title_id#', function (v) { setText('.bose-title', v); });
+      onUpdate('#artist_id#', function (v) { setText('.bose-artist', v); });
+      onUpdate('#album_id#', function (v) { setText('.bose-album', v); });
+      onUpdate('#art_id#', function (v) { $q('.bose-art img').setAttribute('src', v || ''); });
+      onUpdate('#source_id#', function (v) { setText('.bose-source', v); selectByLabel($q('.bose-source-select'), v); });
+      onUpdate('#audio_mode_id#', function (v) { $q('.bose-mode-select').value = v || ''; });
+
+      selectByLabel($q('.bose-source-select'), '#source#');
+      $q('.bose-mode-select').value = '#audio_mode#';
+      render();
+    })();
+  </script>
+</div>
