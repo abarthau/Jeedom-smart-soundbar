@@ -8,7 +8,7 @@
   "licence": "GPL",
   "author": "abarthau",
   "require": "4.2",
-  "os": {"min": 12},
+  "os": {"min": 11},
   "category": "multimedia",
   "language": ["fr_FR"],
   "hasDependency": true,

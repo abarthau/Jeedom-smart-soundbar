@@ -1,4 +1,6 @@
 resources/venv/
+resources/python/
+resources/uvboot/
 data/
 __pycache__/
 *.pyc

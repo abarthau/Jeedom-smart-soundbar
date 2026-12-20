@@ -10,7 +10,7 @@ Le plugin s'abonne aux notifications de la barre : un changement fait à la tél
 
 ## Prérequis
 
-- Jeedom 4.2 ou plus récent, sous **Debian 12** ou plus (Python 3.10 minimum).
+- Jeedom 4.2 ou plus récent, sous Debian 11 ou plus. Si le Python du système est antérieur à 3.10 (Debian 11), l'installation des dépendances télécharge un Python 3.11 réservé au plugin, sans toucher au Python du système.
 - La barre installée avec l'application Bose, et le compte Bose (e-mail + mot de passe) qui la possède.
 - Une adresse IP fixe pour la barre (réservation DHCP dans la box).
 
