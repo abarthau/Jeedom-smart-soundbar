@@ -1,0 +1,18 @@
+{
+  "id": "boseSoundbar",
+  "name": "Bose Smart Soundbar",
+  "description": {
+    "fr_FR": "Pilotage local des barres de son Bose Smart Soundbar (600, 900, Ultra) : alimentation, volume, sourdine, source, lecture, réglages audio et informations de lecture en temps réel.",
+    "en_US": "Local control of Bose Smart Soundbars (600, 900, Ultra): power, volume, mute, source, playback, audio settings and real-time now-playing information."
+  },
+  "licence": "GPL",
+  "author": "abarthau",
+  "require": "4.2",
+  "category": "multimedia",
+  "hasDependency": true,
+  "hasOwnDeamon": true,
+  "maxDependancyInstallTime": 20,
+  "documentation": "#language#/index.html",
+  "changelog": "#language#/changelog.html",
+  "compatibility": ["miniplus", "smart", "rpi", "docker", "diy", "atlas", "luna"]
+}
