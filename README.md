@@ -88,10 +88,10 @@ Menu **Réglages → Système → Configuration**, onglet **Mises à jour/Market
 
 Menu **Plugins → Gestion des plugins** :
 
-1. cliquez sur le bouton **Plugins** en haut de la page ;
-2. choisissez la source **GitHub** ;
-3. renseignez les champs **exactement** comme ci-dessous (attention aux majuscules) ;
-4. cliquez sur **Enregistrer**. Jeedom télécharge alors le plugin.
+1. cliquez sur le bouton **Plugins** en haut de la page : la fenêtre *Ajouter un plugin* s'ouvre ;
+2. dans **Type de source**, choisissez **Github** ;
+3. renseignez les champs **exactement** comme ci-dessous (attention aux majuscules) et laissez le token vide ;
+4. cliquez sur **Sauvegarder**. Jeedom télécharge alors le plugin.
 
 | Champ | Valeur |
 |---|---|
@@ -100,7 +100,9 @@ Menu **Plugins → Gestion des plugins** :
 | Nom du dépôt | `Jeedom-smart-soundbar` |
 | Branche | `main` (stable), ou `beta` pour tester les nouveautés |
 
-<p align="center"><img src="docs/images/install-2-source.svg" alt="Ajouter le plugin depuis GitHub"></p>
+<p align="center"><img src="docs/images/capture-install-2-source.png" alt="Fenêtre Ajouter un plugin, source Github, champs remplis"></p>
+
+> ℹ️ Jeedom affiche un avertissement rouge : l'équipe Jeedom n'assure pas l'assistance des plugins installés hors Market, et une installation hors Market peut faire perdre l'assistance officielle (selon votre offre Jeedom). Pour ce plugin, le support se fait sur [les issues GitHub](https://github.com/abarthau/Jeedom-smart-soundbar/issues).
 
 > ⚠️ L'ID logique doit être `boseSoundbar` (B majuscule, sans espace). Une autre valeur installe le plugin dans un mauvais dossier et il ne fonctionnera pas.
 
@@ -125,12 +127,15 @@ Les champs *Port interne du démon* (55121) et *Rafraîchissement complet* (300 
 Menu **Plugins → Multimédia → Bose Smart Soundbar** :
 
 1. cliquez sur **Ajouter** et donnez un nom (par exemple « Barre de son ») ;
-2. choisissez l'objet parent, cochez *Activer* et *Visible*, puis saisissez l'**adresse IP** de la barre ;
-3. cliquez sur **Sauvegarder**.
 
-<p align="center"><img src="docs/images/install-4-equipment.svg" alt="Création de l'équipement"></p>
+<p align="center"><img src="docs/images/capture-install-4-ajouter.png" width="560" alt="Page du plugin : bouton Ajouter et équipement Barre de son"></p>
 
-Quelques secondes plus tard, la page affiche le modèle, le numéro de série et le firmware de la barre, et le widget apparaît sur le dashboard. Décochez *Widget télécommande* si vous préférez l'affichage standard de Jeedom.
+2. choisissez l'**objet parent**, cochez *Activer* et *Visible*, puis saisissez l'**adresse IP** de la barre ;
+3. cliquez sur **Sauvegarder** en haut à droite.
+
+<p align="center"><img src="docs/images/capture-install-4-equipement.png" alt="Page de l'équipement : adresse IP, widget télécommande et informations de la barre"></p>
+
+Quelques secondes plus tard, le cadre *Informations* affiche le modèle, le nom Bose, le numéro de série, le firmware et l'identifiant de la barre : la connexion fonctionne. Le widget apparaît sur le dashboard. Décochez *Widget télécommande* si vous préférez l'affichage standard de Jeedom.
 
 > 🔎 **Trouver l'adresse IP de la barre** : les informations de l'appareil dans l'application Bose, ou la liste des appareils connectés de votre box.
 

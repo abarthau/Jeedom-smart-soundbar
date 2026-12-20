@@ -45,7 +45,11 @@ Le plugin s'abonne aux notifications de la barre : un changement fait à la tél
 
 *Le résultat attendu : plugin actif, dépendances et démon au vert.*
 
-Après la première connexion, le modèle, le numéro de série et le firmware s'affichent sur la page de l'équipement. Les listes des sources et des modes audio se remplissent avec ce que la barre déclare.
+Après la première connexion, le modèle, le numéro de série et le firmware s'affichent sur la page de l'équipement :
+
+![Page de l'équipement : adresse IP, widget télécommande et informations de la barre](../images/capture-install-4-equipement.png)
+
+Les listes des sources et des modes audio se remplissent avec ce que la barre déclare.
 
 Options de la configuration du plugin :
 
