@@ -18,9 +18,18 @@ Le mot de passe et les jetons sont stockés chiffrés dans la configuration de J
 
 ## Installation
 
-**Depuis le Market Jeedom** : cherchez « Bose Smart Soundbar ».
 
-**Depuis GitHub** : activez GitHub dans *Réglages → Système → Configuration → Mises à jour/Market*, puis dans *Plugins → Gestion des plugins → Plugins*, ajoutez une source GitHub :
+Comptez 5 minutes. Il n'y a **aucune dépendance** à installer.
+
+### Étape 1 – Autoriser les sources GitHub (une seule fois)
+
+Menu **Réglages → Système → Configuration**, onglet **Mises à jour/Market**, section **GitHub** : cochez **Activer GitHub** (le token est inutile, le dépôt est public), puis **Sauvegarder**.
+
+<p align="center"><img src="docs/images/capture-install-1-github.png" alt="Activer GitHub dans la configuration de Jeedom"></p>
+
+### Étape 2 – Ajouter le plugin
+
+Menu **Plugins → Gestion des plugins**, bouton **Plugins**, source **GitHub** :
 
 | Champ | Valeur |
 |---|---|
