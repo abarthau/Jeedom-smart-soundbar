@@ -18,5 +18,6 @@
   "changelog": "https://abarthau.github.io/Jeedom-smart-soundbar/#language#/changelog",
   "documentation_beta": "https://abarthau.github.io/Jeedom-smart-soundbar/#language#/",
   "changelog_beta": "https://abarthau.github.io/Jeedom-smart-soundbar/#language#/changelog",
+  "issue": "https://github.com/abarthau/Jeedom-smart-soundbar/issues",
   "compatibility": ["miniplus", "smart", "rpi", "docker", "diy", "atlas", "luna"]
 }

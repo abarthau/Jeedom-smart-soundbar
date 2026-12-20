@@ -8,7 +8,7 @@ require_once __DIR__ . '/../../../../core/php/core.inc.php';
 class boseSoundbar extends eqLogic {
 
     /** Plugin config keys stored encrypted in the Jeedom database */
-    public static $_encryptConfigKey = array('password');
+    public static $_encryptConfigKey = array('password', 'tokens');
 
     /** Audio settings exposed as sliders: logicalId => label */
     const AUDIO_SETTINGS = array(
@@ -30,14 +30,6 @@ class boseSoundbar extends eqLogic {
 
     private static function venvPython() {
         return self::resourcesPath() . '/venv/bin/python3';
-    }
-
-    private static function dataPath() {
-        $path = __DIR__ . '/../../data';
-        if (!is_dir($path)) {
-            mkdir($path, 0770, true);
-        }
-        return realpath($path);
     }
 
     /* ------------------------------------------------------------------ */
@@ -108,7 +100,6 @@ class boseSoundbar extends eqLogic {
         $cmd .= ' --callback ' . escapeshellarg($callback);
         $cmd .= ' --apikey ' . escapeshellarg(jeedom::getApiKey(__CLASS__));
         $cmd .= ' --pid ' . escapeshellarg(jeedom::getTmpFolder(__CLASS__) . '/deamon.pid');
-        $cmd .= ' --datadir ' . escapeshellarg(self::dataPath());
         $cmd .= ' --poll ' . max(30, intval(config::byKey('pollInterval', __CLASS__, 300)));
         log::add(__CLASS__, 'info', 'Lancement du démon');
         exec($cmd . ' >> ' . log::getPathToLog(__CLASS__ . 'd') . ' 2>&1 &');
@@ -159,10 +150,15 @@ class boseSoundbar extends eqLogic {
 
     /** Push credentials and the list of enabled soundbars to the daemon. */
     public static function syncDaemon() {
+        $tokens = config::byKey('tokens', __CLASS__, '');
+        if (is_string($tokens)) {
+            $tokens = json_decode($tokens, true);
+        }
         self::sendToDaemon(array(
             'action' => 'config',
             'email' => trim(config::byKey('email', __CLASS__)),
             'password' => config::byKey('password', __CLASS__),
+            'tokens' => is_array($tokens) ? $tokens : null,
         ));
         $devices = array();
         foreach (eqLogic::byType(__CLASS__, true) as $eqLogic) {
@@ -197,6 +193,11 @@ class boseSoundbar extends eqLogic {
         }
         if ($type == 'auth_error') {
             log::add(__CLASS__, 'error', __('Connexion au compte Bose impossible : ', __FILE__) . $message['message'], 'authError');
+            return;
+        }
+        if ($type == 'tokens') {
+            // Bose tokens are kept in the encrypted plugin configuration, never in a web-served file
+            config::save('tokens', json_encode($message['tokens']), __CLASS__);
             return;
         }
         if ($type == 'auth_ok') {

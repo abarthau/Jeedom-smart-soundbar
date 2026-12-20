@@ -16,6 +16,14 @@ function boseSoundbar_install() {
 
 function boseSoundbar_update() {
     boseSoundbar_install();
+    // Early versions stored the Bose tokens in data/tokens.json (inside the web root): remove it
+    $oldData = __DIR__ . '/../data';
+    if (file_exists($oldData . '/tokens.json')) {
+        @unlink($oldData . '/tokens.json');
+    }
+    if (is_dir($oldData)) {
+        @rmdir($oldData);
+    }
     // Re-create any missing command on existing equipment
     foreach (eqLogic::byType('boseSoundbar') as $eqLogic) {
         $eqLogic->createCommands();
@@ -23,4 +31,5 @@ function boseSoundbar_update() {
 }
 
 function boseSoundbar_remove() {
+    config::remove('tokens', 'boseSoundbar');
 }

@@ -21,7 +21,11 @@ try {
     if (!is_array($message)) {
         die();
     }
-    log::add('boseSoundbar', 'debug', 'Message du démon : ' . json_encode($message));
+    $logged = $message;
+    if (isset($logged['tokens'])) {
+        $logged['tokens'] = '***';
+    }
+    log::add('boseSoundbar', 'debug', 'Message du démon : ' . json_encode($logged));
     boseSoundbar::handleDaemonMessage($message);
     echo 'OK';
 } catch (Exception $e) {

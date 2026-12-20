@@ -107,11 +107,11 @@ class Auth:
 
     MARGIN = 300  # refresh when less than 5 minutes are left
 
-    def __init__(self, datadir, jeedom):
-        self.file = os.path.join(datadir, 'tokens.json')
+    def __init__(self, jeedom):
         self.jeedom = jeedom
         self.email = None
         self.password = None
+        self.saved = None  # tokens kept by Jeedom (encrypted plugin config)
         self._ba = None
         self._token = None
         self._force = False
@@ -119,8 +119,10 @@ class Auth:
         self._lock = asyncio.Lock()
         self._executor = ThreadPoolExecutor(max_workers=1)
 
-    def configure(self, email, password):
+    def configure(self, email, password, saved=None):
         """Returns True when the credentials changed."""
+        if self._ba is None and isinstance(saved, dict):
+            self.saved = saved
         if (email, password) == (self.email, self.password):
             return False
         self.email, self.password = email, password
@@ -151,7 +153,7 @@ class Auth:
                 raise AuthError('connexion Bose en échec, nouvel essai dans %d s' % (self._fail_until - time.time()))
             loop = asyncio.get_running_loop()
             try:
-                self._token = await loop.run_in_executor(self._executor, self._obtain)
+                self._token, saved = await loop.run_in_executor(self._executor, self._obtain)
             except Exception as e:  # pybose raises plain Exceptions
                 self._fail_until = time.time() + AUTH_RETRY_DELAY
                 LOG.error('Connexion au compte Bose impossible : %s', e)
@@ -159,6 +161,9 @@ class Auth:
                 raise AuthError(str(e))
             self._force = False
             LOG.info('Jeton Bose valide encore %d min', self._remaining(self._token) // 60)
+            if saved != self.saved:
+                self.saved = saved
+                await self.jeedom.send({'type': 'tokens', 'tokens': saved})
             await self.jeedom.send({'type': 'auth_ok'})
             return self._token
 
@@ -168,12 +173,12 @@ class Auth:
 
         if self._ba is None:
             self._ba = BoseAuth()
-            saved = self._load()
+            saved = self.saved
             if saved and saved.get('email') == self.email and saved.get('access_token'):
                 self._ba.set_access_token(saved['access_token'], saved.get('refresh_token'), saved.get('bose_person_id'))
                 if saved.get('azure_refresh_token'):
                     self._ba.set_azure_refresh_token(saved['azure_refresh_token'])
-                LOG.debug('Jeton Bose rechargé depuis le disque')
+                LOG.debug('Jeton Bose rechargé depuis la configuration Jeedom')
 
         try:
             cached = self._ba.getCachedToken()
@@ -194,28 +199,14 @@ class Auth:
             LOG.info('Connexion au compte Bose')
             token = self._ba.getControlToken(self.email, self.password, forceNew=True)
 
-        self._save(token)
-        return token['access_token']
-
-    def _load(self):
-        try:
-            with open(self.file, encoding='utf-8') as f:
-                return json.load(f)
-        except (OSError, ValueError):
-            return None
-
-    def _save(self, token):
-        data = {
+        saved = {
             'email': self.email,
             'access_token': token.get('access_token'),
             'refresh_token': token.get('refresh_token'),
             'bose_person_id': token.get('bose_person_id'),
             'azure_refresh_token': self._ba.get_azure_refresh_token(),
         }
-        tmp = self.file + '.tmp'
-        with open(os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), 'w', encoding='utf-8') as f:
-            json.dump(data, f)
-        os.replace(tmp, self.file)
+        return token['access_token'], saved
 
 
 # --------------------------------------------------------------------------- #
@@ -577,7 +568,7 @@ class Daemon:
         self.args = args
         self.poll = args.poll
         self.jeedom = Jeedom(args.callback, args.apikey)
-        self.auth = Auth(args.datadir, self.jeedom)
+        self.auth = Auth(self.jeedom)
         self.devices = {}
         self.tasks = set()
         self.stop_event = asyncio.Event()
@@ -623,7 +614,7 @@ class Daemon:
     async def _dispatch(self, msg):
         action = msg.get('action')
         if action == 'config':
-            if self.auth.configure(msg.get('email') or '', msg.get('password') or ''):
+            if self.auth.configure(msg.get('email') or '', msg.get('password') or '', msg.get('tokens')):
                 LOG.info('Identifiants Bose mis à jour')
                 for dev in list(self.devices.values()):
                     await dev.stop()
@@ -671,7 +662,6 @@ def main():
     parser.add_argument('--callback', required=True)
     parser.add_argument('--apikey', required=True)
     parser.add_argument('--pid', required=True)
-    parser.add_argument('--datadir', required=True)
     parser.add_argument('--poll', type=int, default=300)
     args = parser.parse_args()
 
@@ -682,7 +672,6 @@ def main():
     for noisy in ('websockets', 'urllib3', 'pybose'):
         logging.getLogger(noisy).setLevel(max(logging.WARNING, LOG.getEffectiveLevel()))
 
-    os.makedirs(args.datadir, exist_ok=True)
     asyncio.run(Daemon(args).run())
 
 
