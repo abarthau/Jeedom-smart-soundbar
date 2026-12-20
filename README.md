@@ -111,12 +111,13 @@ Si le plugin n'apparaît pas tout de suite, actualisez la page (F5).
 
 Cliquez sur la tuile **Bose Smart Soundbar** dans *Gestion des plugins*, puis, **dans cet ordre** :
 
-1. **Activer** le plugin ;
-2. saisir l'**adresse e-mail** et le **mot de passe** de votre compte Bose, puis **Sauvegarder** ;
-3. dans le cadre *Dépendances*, cliquer sur **Relancer** et attendre le statut **OK** (5 à 15 minutes, surtout sur Debian 11) ;
-4. dans le cadre *Démon*, cliquer sur **(Re)Démarrer** et vérifier le statut **OK**. Laissez la *gestion automatique* activée.
+1. cadre **État** : cliquez sur **Activer** (le statut passe à *Actif*) ;
+2. cadre **Configuration** : saisissez l'**adresse e-mail** et le **mot de passe** de votre compte Bose, puis cliquez sur **Sauvegarder** en haut à droite du cadre ;
+3. cadre **Dépendances** : cliquez sur **Relancer** et attendez le statut **OK** (5 à 15 minutes, surtout sur Debian 11) ;
+4. cadre **Démon** : cliquez sur ▶ **(Re)Démarrer** et vérifiez que *Statut* et *Configuration* sont **OK**. Laissez la *gestion automatique* activée.
 
-<p align="center"><img src="docs/images/install-3-config.svg" alt="Page de configuration du plugin"></p>
+<p align="center"><img src="docs/images/configuration-plugin.png" alt="Page de configuration du plugin : plugin actif, dépendances et démon OK"></p>
+<p align="center"><i>Le résultat attendu : plugin actif, dépendances et démon au vert.</i></p>
 
 Les champs *Port interne du démon* (55121) et *Rafraîchissement complet* (300 s) peuvent rester à leur valeur par défaut.
 

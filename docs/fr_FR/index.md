@@ -41,6 +41,10 @@ Le plugin s'abonne aux notifications de la barre : un changement fait à la tél
 3. Démarrez le démon.
 4. Dans *Plugins → Multimédia → Bose Smart Soundbar*, ajoutez un équipement et saisissez l'adresse IP de la barre.
 
+![Page de configuration du plugin : plugin actif, dépendances et démon OK](../images/configuration-plugin.png)
+
+*Le résultat attendu : plugin actif, dépendances et démon au vert.*
+
 Après la première connexion, le modèle, le numéro de série et le firmware s'affichent sur la page de l'équipement. Les listes des sources et des modes audio se remplissent avec ce que la barre déclare.
 
 Options de la configuration du plugin :
