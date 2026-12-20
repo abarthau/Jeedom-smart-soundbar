@@ -2,17 +2,21 @@
   "id": "boseSoundbar",
   "name": "Bose Smart Soundbar",
   "description": {
-    "fr_FR": "Pilotage local des barres de son Bose Smart Soundbar (600, 900, Ultra) : alimentation, volume, sourdine, source, lecture, réglages audio et informations de lecture en temps réel.",
-    "en_US": "Local control of Bose Smart Soundbars (600, 900, Ultra): power, volume, mute, source, playback, audio settings and real-time now-playing information."
+    "fr_FR": "Pilotage local des barres de son Bose Smart Soundbar (600, 900, Ultra) : alimentation, volume, sourdine, source, lecture, mode et réglages audio, avec les informations de lecture (titre, artiste, pochette) en temps réel.",
+    "en_US": "Local control of Bose Smart Soundbars (600, 900, Ultra): power, volume, mute, source, playback, audio mode and settings, with real-time now-playing information (title, artist, artwork)."
   },
   "licence": "GPL",
   "author": "abarthau",
   "require": "4.2",
+  "os": {"min": 12},
   "category": "multimedia",
+  "language": ["fr_FR"],
   "hasDependency": true,
   "hasOwnDeamon": true,
   "maxDependancyInstallTime": 20,
-  "documentation": "#language#/index.html",
-  "changelog": "#language#/changelog.html",
+  "documentation": "https://abarthau.github.io/Jeedom-smart-soundbar/#language#/",
+  "changelog": "https://abarthau.github.io/Jeedom-smart-soundbar/#language#/changelog",
+  "documentation_beta": "https://abarthau.github.io/Jeedom-smart-soundbar/#language#/",
+  "changelog_beta": "https://abarthau.github.io/Jeedom-smart-soundbar/#language#/changelog",
   "compatibility": ["miniplus", "smart", "rpi", "docker", "diy", "atlas", "luna"]
 }
