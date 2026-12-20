@@ -76,14 +76,13 @@ Tant que le plugin n'est pas sur le Market, Jeedom sait l'installer directement 
 
 ### Étape 1 – Autoriser les sources GitHub (une seule fois)
 
-Menu **Réglages → Système → Configuration**, onglet **Mises à jour/Market**, puis section **GitHub** :
+Menu **Réglages → Système → Configuration**, onglet **Mises à jour/Market** :
 
-1. ouvrez l'onglet *Mises à jour/Market* ;
-2. sélectionnez *GitHub* dans la liste des sources ;
-3. cochez **Activer GitHub** (le token est inutile : le dépôt est public) ;
-4. cliquez sur **Sauvegarder**.
+1. dans le cadre *Configuration des dépôts*, ouvrez l'onglet **Github** ;
+2. cochez **Activer Github**. Laissez les autres champs vides : le token ne sert que pour un dépôt privé, et les champs « core Jeedom » ne concernent pas les plugins ;
+3. cliquez sur **Sauvegarder**.
 
-<p align="center"><img src="docs/images/install-1-github.svg" alt="Activer GitHub dans la configuration de Jeedom"></p>
+<p align="center"><img src="docs/images/capture-install-1-github.png" alt="Onglet Github de la configuration des dépôts, case Activer Github cochée"></p>
 
 ### Étape 2 – Ajouter le plugin
 
